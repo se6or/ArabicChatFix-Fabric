@@ -19,12 +19,10 @@ public final class ArabicTextProcessor {
         }
 
         try {
-            // Let ICU perform bidi reordering first and Arabic shaping as part
-            // of the same transformation, rather than shaping and then
-            // reordering presentation-form characters in separate steps.
+            // Perform bidi reordering and Arabic shaping in one ICU operation.
             return TRANSFORM.transform(
                     input,
-                    Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT,
+                    (byte) Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT,
                     BidiTransform.Order.LOGICAL,
                     Bidi.LTR,
                     BidiTransform.Order.VISUAL,
