@@ -1,18 +1,14 @@
 package com.se6or.arabicchatfix;
 
 import com.ibm.icu.text.ArabicShaping;
-import com.ibm.icu.text.ArabicShapingException;
+import com.ibm.icu.text.Bidi;
+import com.ibm.icu.text.BidiTransform;
 
 /**
- * Shapes Arabic letters while preserving logical character order.
- *
- * Bedrock performs its own bidirectional layout. Reversing the text on the
- * server as well can cause a second RTL pass and make characters overlap.
+ * Converts logical Arabic text into shaped glyphs in visual left-to-right
+ * order for Bedrock chat renderers that do not apply RTL layout themselves.
  */
 public final class ArabicTextProcessor {
-    private static final ArabicShaping SHAPING =
-            new ArabicShaping(ArabicShaping.LETTERS_SHAPE);
-
     private ArabicTextProcessor() {}
 
     public static String toBedrockVisualOrder(String input) {
@@ -21,10 +17,18 @@ public final class ArabicTextProcessor {
         }
 
         try {
-            // Shape Arabic glyphs, but leave bidi ordering to the Bedrock renderer.
-            return SHAPING.shape(input);
-        } catch (ArabicShapingException exception) {
-            ArabicChatFix.LOGGER.warn("Arabic shaping failed; using original text", exception);
+            BidiTransform transform = new BidiTransform();
+            return transform.transform(
+                    input,
+                    Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT,
+                    BidiTransform.Order.LOGICAL,
+                    Bidi.LTR,
+                    BidiTransform.Order.VISUAL,
+                    BidiTransform.Mirroring.OFF,
+                    ArabicShaping.LETTERS_SHAPE
+            );
+        } catch (RuntimeException exception) {
+            ArabicChatFix.LOGGER.warn("Arabic bidi transformation failed; using original text", exception);
             return input;
         }
     }
