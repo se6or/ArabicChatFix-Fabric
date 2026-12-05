@@ -1,15 +1,16 @@
 package com.se6or.arabicchatfix;
 
 import com.ibm.icu.text.ArabicShaping;
-import com.ibm.icu.text.Bidi;
-import com.ibm.icu.text.BidiTransform;
 
 /**
- * Converts logical Arabic text into shaped glyph forms and visual LTR order
- * for clients whose chat renderer does not perform Arabic shaping or bidi layout.
+ * Shapes Arabic letters while preserving logical character order.
+ *
+ * Bedrock performs its own bidirectional layout. Reversing the text on the
+ * server as well can cause a second RTL pass and make characters overlap.
  */
 public final class ArabicTextProcessor {
-    private static final BidiTransform TRANSFORM = new BidiTransform();
+    private static final ArabicShaping SHAPING =
+            new ArabicShaping(ArabicShaping.LETTERS_SHAPE);
 
     private ArabicTextProcessor() {}
 
@@ -19,18 +20,10 @@ public final class ArabicTextProcessor {
         }
 
         try {
-            // Perform bidi reordering and Arabic shaping in one ICU operation.
-            return TRANSFORM.transform(
-                    input,
-                    (byte) Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT,
-                    BidiTransform.Order.LOGICAL,
-                    Bidi.LTR,
-                    BidiTransform.Order.VISUAL,
-                    BidiTransform.Mirroring.ON,
-                    ArabicShaping.LETTERS_SHAPE
-            );
-        } catch (RuntimeException exception) {
-            ArabicChatFix.LOGGER.warn("Arabic bidi transformation failed; using original text", exception);
+            // Shape Arabic glyphs, but leave bidi ordering to the Bedrock renderer.
+            return SHAPING.shape(input);
+        } catch (ArabicShapingException exception) {
+            ArabicChatFix.LOGGER.warn("Arabic shaping failed; using original text", exception);
             return input;
         }
     }
