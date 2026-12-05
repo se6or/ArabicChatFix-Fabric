@@ -1,6 +1,5 @@
 package com.se6or.arabicchatfix;
 
-import com.ibm.icu.text.ArabicShaping;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.minecraft.network.chat.Component;
@@ -44,7 +43,7 @@ public final class ArabicChatFix implements ModInitializer {
             Component bedrockLine = Component.translatable(
                     "chat.type.text", sender.getDisplayName(), Component.literal(bedrockText));
 
-            for (ServerPlayer recipient : sender.getServer().getPlayerList().getPlayers()) {
+            for (ServerPlayer recipient : sender.level().getServer().getPlayerList().getPlayers()) {
                 boolean bedrock = isFloodgatePlayer(recipient);
                 recipient.sendSystemMessage(bedrock ? bedrockLine : javaLine);
             }
@@ -60,7 +59,7 @@ public final class ArabicChatFix implements ModInitializer {
         try {
             return FloodgateApi.getInstance().isFloodgatePlayer(player.getUUID());
         } catch (Throwable error) {
-            LOGGER.warn("Could not determine client type for {}", player.getGameProfile().getName(), error);
+            LOGGER.warn("Could not determine client type for {}", player.getName().getString(), error);
             return false;
         }
     }
