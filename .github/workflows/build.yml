@@ -1,4 +1,4 @@
-name: Build
+name: ArabicChatFix Fabric Build
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
 
 jobs:
   build:
+    name: Build ArabicChatFix JAR
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,5 +28,3 @@ jobs:
         with:
           name: ArabicChatFix-Fabric
           path: build/libs/*.jar
-
-# Trigger a fresh build after confirming Actions are allowed in repository settings.
