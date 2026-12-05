@@ -10,6 +10,13 @@ base {
     archivesName = project.archives_base_name
 }
 
+repositories {
+    // Official OpenCollab repository for Geyser/Floodgate APIs.
+    maven {
+        url = uri("https://repo.opencollab.dev/main/")
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
