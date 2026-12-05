@@ -27,3 +27,5 @@ jobs:
         with:
           name: ArabicChatFix-Fabric
           path: build/libs/*.jar
+
+# Harmless workflow update to trigger a fresh GitHub Actions run.
