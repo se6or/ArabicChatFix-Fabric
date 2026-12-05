@@ -1,6 +1,7 @@
 package com.se6or.arabicchatfix;
 
 import com.ibm.icu.text.ArabicShaping;
+import com.ibm.icu.text.ArabicShapingException;
 
 /**
  * Shapes Arabic letters while preserving logical character order.
