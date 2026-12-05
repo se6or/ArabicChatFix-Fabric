@@ -22,7 +22,7 @@ public final class ArabicTextProcessor {
         try {
             String shaped = SHAPER.shape(input);
             Bidi bidi = new Bidi();
-            bidi.setPara(shaped, Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT, null);
+            bidi.setPara(shaped, (byte) Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT, null);
             return bidi.writeReordered(Bidi.DO_MIRRORING | Bidi.OPTION_REMOVE_CONTROLS);
         } catch (ArabicShapingException | RuntimeException exception) {
             ArabicChatFix.LOGGER.warn("Arabic shaping failed; using original text", exception);
