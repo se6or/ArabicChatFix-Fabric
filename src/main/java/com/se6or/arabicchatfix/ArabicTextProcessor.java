@@ -1,16 +1,15 @@
 package com.se6or.arabicchatfix;
 
 import com.ibm.icu.text.ArabicShaping;
-import com.ibm.icu.text.ArabicShapingException;
 import com.ibm.icu.text.Bidi;
+import com.ibm.icu.text.BidiTransform;
 
 /**
- * Converts logical Arabic text into shaped glyph forms and visual RTL order
- * for clients whose chat renderer does not perform Arabic shaping.
+ * Converts logical Arabic text into shaped glyph forms and visual LTR order
+ * for clients whose chat renderer does not perform Arabic shaping or bidi layout.
  */
 public final class ArabicTextProcessor {
-    private static final ArabicShaping SHAPER = new ArabicShaping(
-            ArabicShaping.LETTERS_SHAPE | ArabicShaping.TEXT_DIRECTION_LOGICAL);
+    private static final BidiTransform TRANSFORM = new BidiTransform();
 
     private ArabicTextProcessor() {}
 
@@ -20,12 +19,20 @@ public final class ArabicTextProcessor {
         }
 
         try {
-            String shaped = SHAPER.shape(input);
-            Bidi bidi = new Bidi();
-            bidi.setPara(shaped, (byte) Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT, null);
-            return bidi.writeReordered(Bidi.DO_MIRRORING | Bidi.OPTION_REMOVE_CONTROLS);
-        } catch (ArabicShapingException | RuntimeException exception) {
-            ArabicChatFix.LOGGER.warn("Arabic shaping failed; using original text", exception);
+            // Let ICU perform bidi reordering first and Arabic shaping as part
+            // of the same transformation, rather than shaping and then
+            // reordering presentation-form characters in separate steps.
+            return TRANSFORM.transform(
+                    input,
+                    Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT,
+                    BidiTransform.Order.LOGICAL,
+                    Bidi.LTR,
+                    BidiTransform.Order.VISUAL,
+                    BidiTransform.Mirroring.ON,
+                    ArabicShaping.LETTERS_SHAPE
+            );
+        } catch (RuntimeException exception) {
+            ArabicChatFix.LOGGER.warn("Arabic bidi transformation failed; using original text", exception);
             return input;
         }
     }
