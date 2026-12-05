@@ -20,9 +20,9 @@ public final class ArabicTextProcessor {
             BidiTransform transform = new BidiTransform();
             return transform.transform(
                     input,
-                    Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT,
+                    (byte) Bidi.DIRECTION_DEFAULT_RIGHT_TO_LEFT,
                     BidiTransform.Order.LOGICAL,
-                    Bidi.LTR,
+                    (byte) Bidi.LTR,
                     BidiTransform.Order.VISUAL,
                     BidiTransform.Mirroring.OFF,
                     ArabicShaping.LETTERS_SHAPE
