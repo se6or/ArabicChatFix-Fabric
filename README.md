@@ -1,53 +1,42 @@
 # ArabicChatFix-Fabric
 
-**Experimental prototype — not a stable release.**
+**Latest verified build: Build #15**
 
-A server-side Fabric mod experiment for Arabic chat in mixed Java + Bedrock servers using Geyser and Floodgate.
+A server-side Fabric mod that improves Arabic chat display for Bedrock players connecting to a Java server through Geyser and Floodgate.
 
-## Goal
-
-- Java recipients should receive the original logical Unicode message.
-- Floodgate-authenticated Bedrock recipients should receive Arabic presentation forms in visual RTL order.
-- Messages without Arabic should continue through vanilla chat.
-- The mod does not change the sender's stored profile or world data.
-
-## Target environment (not yet verified)
+## Compatibility
 
 - Minecraft Java 26.3
-- Java 25+
 - Fabric Loader 0.19.5+
-- Fabric API 0.169.0+26.3
-- Geyser-Fabric and Floodgate installed
+- Fabric API
+- Geyser-Fabric and Floodgate
 
-These version values are the initial target only. Successful compilation and runtime compatibility have not yet been demonstrated.
+Use the mod on the server; Bedrock players do not need to install a client-side mod.
 
-## Build
+## Latest build
 
-Requires JDK 25 and a compatible Gradle installation:
+Build #15 is the latest successful build and the version tested by the project owner.
 
-```bash
-gradle build
-```
+- GitHub Actions run: [Build #15](https://github.com/se6or/ArabicChatFix-Fabric/actions/runs/47584845650)
+- Commit: `a1544d85fe1fa3b7f0d16bea5647a762a89b6c6f`
 
-The JAR should be generated under `build/libs/` if the build succeeds.
+Download the JAR from the Build #15 workflow artifact.
 
-## Install only on a test server
+## Installation
 
-1. Back up the server and world.
-2. Build the project.
-3. Put the generated JAR in the test server's `mods` folder.
+1. Stop the test server and back it up.
+2. Download and extract the Build #15 artifact.
+3. Copy the mod JAR into the server's `mods` folder.
 4. Keep Geyser and Floodgate installed.
-5. Restart and inspect the log.
-6. Test messages from both Java and Bedrock accounts.
+5. Start the server and test Arabic chat from a Bedrock client.
 
-Do not install this prototype on a production server until it has been compiled and tested.
+Test on a separate server before using it on a production server.
 
-## Known limitations
+## Notes
 
-- This implementation cancels vanilla chat broadcast and re-sends messages as system messages per recipient.
-- Chat signing, reporting, moderation metadata, chat formatting, and compatibility with other chat mods may be affected.
-- Arabic shaping and bidi output must be tested in the actual Bedrock client; presentation-form support and punctuation/number ordering can vary.
-- The project has not yet passed a build or runtime test.
+- The mod handles Arabic text after it is sent in chat.
+- The Arabic text in the Bedrock chat input may still appear disconnected while typing. Fixing the input field requires a client-side change, which is not provided by this server-side mod.
+- Minor character overlap may occur; the tested Build #15 output was considered acceptable by the project owner.
 
 ## License
 
