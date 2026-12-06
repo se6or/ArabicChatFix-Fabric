@@ -1,5 +1,6 @@
 # ArabicChatFix-Fabric
 
+**Latest release: [v1.0.0](https://github.com/se6or/ArabicChatFix-Fabric/releases/tag/v1.0.0)**  
 **Latest verified build: Build #15**
 
 A server-side Fabric mod that improves Arabic chat display for Bedrock players connecting to a Java server through Geyser and Floodgate.
@@ -13,22 +14,27 @@ A server-side Fabric mod that improves Arabic chat display for Bedrock players c
 
 Use the mod on the server; Bedrock players do not need to install a client-side mod.
 
-## Latest build
+## Download
+
+Download the latest JAR from the [Releases page](https://github.com/se6or/ArabicChatFix-Fabric/releases).
+
+- **Latest release:** [ArabicChatFix-Fabric v1.0.0](https://github.com/se6or/ArabicChatFix-Fabric/releases/tag/v1.0.0)
+- **JAR:** [arabicchatfix-fabric-0.1.0.jar](https://github.com/se6or/ArabicChatFix-Fabric/releases/download/v1.0.0/arabicchatfix-fabric-0.1.0.jar)
+
+## Verified build
 
 Build #15 is the latest successful build and the version tested by the project owner.
 
-- GitHub Actions run: [Build #15](https://github.com/se6or/ArabicChatFix-Fabric/actions/runs/47584845650)
+- GitHub Actions: [Build #15](https://github.com/se6or/ArabicChatFix-Fabric/actions/runs/47584845650)
 - Commit: `a1544d85fe1fa3b7f0d16bea5647a762a89b6c6f`
-
-Download the JAR from the Build #15 workflow artifact.
 
 ## Installation
 
-1. Stop the test server and back it up.
-2. Download and extract the Build #15 artifact.
-3. Copy the mod JAR into the server's `mods` folder.
+1. Back up your server.
+2. Download the JAR from the [latest release](https://github.com/se6or/ArabicChatFix-Fabric/releases/latest).
+3. Copy the JAR into the server's `mods` folder.
 4. Keep Geyser and Floodgate installed.
-5. Start the server and test Arabic chat from a Bedrock client.
+5. Restart the server and test Arabic chat from a Bedrock client.
 
 Test on a separate server before using it on a production server.
 
